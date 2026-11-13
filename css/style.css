@@ -1,0 +1,135 @@
+* {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  pointer-events: auto;
+}
+
+:root{
+  --lima:#CBD83B;
+  --morado:#A88AED;
+  --cream:#FFFEEC;
+  --bg: #fff;
+  --muted: #6b6b6b;
+  --radius: 14px;
+  --container: 1100px;
+}
+@font-face {
+  font-family: 'Gagalin';
+  src: url('../fonts/gagalin/Gagalin-Regular.otf') format('opentype');
+}
+body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:var(--cream); color:#222}
+.container{max-width:var(--container); margin:0 auto; padding:28px}
+.hero{position:relative; overflow:hidden; background:linear-gradient(135deg,var(--morado),var(--lima)); color:#fff; padding:56px 0; border-bottom-left-radius:40px; border-bottom-right-radius:40px}
+.hero-video{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:100%; height:100%; object-fit:cover; z-index:0; pointer-events:none}
+.hero > .container{position:relative; z-index:1}
+.brand{font-size:48px; margin:0 0 8px; font-weight:700; font-family: 'Gagalin', sans-serif}
+.tag{margin:0 0 18px; opacity:0.95}
+.cta{display:inline-block; background:#fff; color:var(--morado); padding:12px 18px; border-radius:999px; text-decoration:none; font-weight:600}
+.hero .cta{width:320px; max-width:100%; text-align:center; box-sizing:border-box}
+.hero .product-cta{border:2px solid #fff; background:var(--lima); color:#222; font:inherit; font-weight:700; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,0.2)}
+.product-cta:focus-visible{outline:3px solid #fff; outline-offset:3px}
+.hero-resource{margin-top:14px}
+.card{background:rgba(255,255,255,0.9); margin:28px 0; padding:22px; border-radius:var(--radius); box-shadow:0 8px 30px rgba(0,0,0,0.06)}
+h2{color:var(--morado); margin-top:0}
+label{display:block; margin-bottom:8px; color:var(--muted)}
+input[type=date]{padding:12px; border-radius:10px; border:1px solid #e6e6e6; width:100%; max-width:260px}
+.btn{background:var(--lima); color:#222; padding:10px 14px; border-radius:10px; border:none; cursor:pointer; margin-top:12px}
+.result{margin-top:12px; font-weight:600; color:var(--morado)}
+.testimonials-carousel{display:flex; align-items:center; gap:14px}
+.testimonials-viewport{overflow:hidden; flex:1}
+.testimonials-track{display:flex; gap:12px; flex-wrap:nowrap; transition:transform .25s ease; will-change:transform}
+.testimonials-track .modal-img{flex:0 0 220px; width:220px; max-width:none; aspect-ratio:9/16; object-fit:cover; scroll-snap-align:start}
+.carousel-btn{width:44px; height:44px; border:none; border-radius:50%; background:#fff; color:var(--morado); font-size:34px; line-height:1; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 8px 24px rgba(0,0,0,0.08); transition:transform .18s ease, box-shadow .18s ease, opacity .18s ease}
+.carousel-btn:hover,.carousel-btn:focus{transform:translateY(-2px); box-shadow:0 12px 28px rgba(0,0,0,0.12)}
+.carousel-btn:disabled{opacity:.45; cursor:default; transform:none; box-shadow:none}
+.modal-img{width:100%; border-radius:12px; cursor:pointer; transition:transform 0.2s}
+.modal-img:hover{transform:scale(1.05)}
+.vouchers-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+.voucher-card{position:relative; display:block; padding:0; border:0; border-radius:12px; overflow:hidden; background:var(--cream); cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,0.08)}
+.voucher-card img{display:block; width:100%; height:auto; aspect-ratio:9/16; object-fit:contain; transition:transform .2s ease}
+.voucher-label{position:absolute; bottom:0; left:0; right:0; display:flex; flex-direction:column; gap:4px; padding:24px 12px 14px; background:linear-gradient(transparent,rgba(0,0,0,0.85)); color:#fff; font-family:inherit; text-align:center; opacity:0; transition:opacity .2s ease}
+.voucher-label strong{font-size:20px}
+.voucher-label span{font-size:13px}
+.voucher-card:hover .voucher-label,.voucher-card:focus-visible .voucher-label{opacity:1}
+.voucher-card:hover img{transform:scale(1.03)}
+.voucher-card:focus-visible{outline:3px solid var(--morado); outline-offset:4px}
+@media(hover:none){.voucher-label{opacity:1}}
+@media(prefers-reduced-motion:reduce){.voucher-card img,.voucher-label{transition:none}.voucher-card:hover img{transform:none}}
+blockquote{background:linear-gradient(180deg,rgba(168,138,237,0.08),transparent); padding:16px; border-radius:12px}
+.infographics-grid{display:flex; gap:12px; flex-wrap:wrap}
+.infographics-grid img{width:100%; max-width:320px; border-radius:12px; background:#fff; padding:8px}
+.whatsapp-float{position:fixed; right:20px; bottom:20px; width:64px; height:64px; border-radius:50%; background:var(--lima); display:flex; align-items:center; justify-content:center; box-shadow:0 10px 30px rgba(0,0,0,0.12); transition:transform .18s ease, box-shadow .18s ease}
+.whatsapp-float:hover,.whatsapp-float:focus{transform:translateY(-6px) scale(1.03); box-shadow:0 18px 36px rgba(0,0,0,0.18); outline:4px solid rgba(168,138,237,0.12)}
+.whatsapp-float img{width:34px; height:34px}
+
+.music-toggle{position:fixed; right:20px; bottom:96px; border:none; border-radius:999px; padding:10px 14px; background:rgba(255,255,255,0.95); color:var(--morado); font-weight:700; cursor:pointer; box-shadow:0 10px 28px rgba(0,0,0,0.14); transition:transform .18s ease, box-shadow .18s ease, background .18s ease; z-index:1100}
+.music-toggle:hover,.music-toggle:focus{transform:translateY(-4px); box-shadow:0 14px 30px rgba(0,0,0,0.2)}
+.music-toggle.is-playing{background:var(--lima); color:#222}
+
+.cta{transition:transform .18s ease, box-shadow .18s ease}
+.cta:hover{transform:translateY(-4px); box-shadow:0 12px 30px rgba(0,0,0,0.12)}
+.site-footer{padding:18px 0; text-align:center; color:var(--muted)}
+
+/* Modal styles */
+.modal{display:none; position:fixed; z-index:1200; left:0; top:0; width:100%; height:100%; overflow:auto; box-sizing:border-box; padding:64px 16px 20px; background-color:rgba(0,0,0,0.8)}
+.modal-content{max-width:100%; max-height:calc(100dvh - 140px); margin:auto; display:block; object-fit:contain}
+.modal-caption{color:#fff; text-align:center; margin:12px 0 0}
+.close{position:absolute; top:10px; right:20px; padding:0 10px; border:0; background:transparent; color:#f1f1f1; font-size:40px; font-weight:bold; cursor:pointer}
+.close:hover,.close:focus{color:#bbb}
+.product-dialog{box-sizing:border-box; width:min(90vw,720px); max-width:none; max-height:90vh; max-height:90dvh; padding:20px; border:0; border-radius:var(--radius); background:var(--cream); box-shadow:0 16px 40px rgba(0,0,0,0.3)}
+.product-dialog::backdrop{background:rgba(0,0,0,0.8)}
+.product-dialog-header{display:grid; grid-template-columns:40px minmax(0,1fr) 40px; align-items:center; gap:8px; margin-bottom:12px}
+.product-dialog-header h2{grid-column:2; margin:0; text-align:center}
+.product-dialog-header button{grid-column:3; border:0; padding:0 8px; background:transparent; color:#222; font-size:36px; line-height:1; cursor:pointer}
+.product-dialog video{display:block; width:100%; max-height:calc(90dvh - 120px); background:#000}
+.product-dialog #product-video-error,.product-dialog #product-video-playback-error{color:#a30021}
+
+@media(max-width:640px){.brand{font-size:32px}.hero-resource{max-width:none}.testimonials-carousel{gap:8px}.testimonials-track .modal-img{flex-basis:180px;width:180px}.carousel-btn{width:38px;height:38px;font-size:28px}}
+@media(max-width:640px){.vouchers-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.voucher-label{opacity:1}.voucher-label strong{font-size:17px}}
+
+@media(max-width:640px){.music-toggle{right:16px;bottom:92px;padding:9px 12px;font-size:13px}}
+
+/* Protección contra capturas de pantalla */
+@media print {
+  body {
+    display: none !important;
+  }
+}
+
+/* Watermark invisible para rastreo */
+body::before {
+  content: attr(data-protected);
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+  font-size: 1px;
+  color: rgba(255, 0, 0, 0.01);
+  opacity: 0.01;
+}
+
+/* Bloquear selección */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+}
+
+/* Impedir zoom en inputs */
+input, textarea {
+  font-size: 16px !important;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+body {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
