@@ -55,11 +55,8 @@
             font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             background: #f5f5f5;
             color: var(--texto);
-            -webkit-user-select: none;
-            user-select: none;
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
-            -webkit-touch-callout: none;
         }
 
         .pdf-container {
@@ -190,26 +187,38 @@
 
         .viewer {
             flex: 1;
+            min-height: 0;
             overflow: auto;
             display: flex;
-            justify-content: center;
-            align-items: center;
             background: linear-gradient(180deg, #f9f9f9 0%, #f0f0f0 100%);
             position: relative;
         }
 
+        .pdf-page {
+            position: relative;
+            flex: none;
+            margin: auto;
+            padding-top: 40px;
+        }
+
+        .pdf-page::before {
+            content: "";
+            position: absolute;
+            top: 2px;
+            right: 4px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: url("assets/img/shared.png") center / cover no-repeat;
+            opacity: .55;
+            pointer-events: none;
+        }
+
         #pdfCanvas {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
+            display: block;
+            -webkit-touch-callout: none;
             box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
             border-radius: 4px;
-            -webkit-user-select: none;
-            user-select: none;
-            -webkit-user-drag: none;
-            -webkit-touch-callout: none;
-            pointer-events: none;
-            pointer-events: auto;
         }
 
         .loading-spinner {
@@ -264,17 +273,18 @@
             .btn {
                 padding: 8px 12px;
                 font-size: 13px;
+                min-height: 44px;
             }
 
             .btn-nav {
-                width: 36px;
-                height: 36px;
+                width: 44px;
+                height: 44px;
                 font-size: 16px;
             }
 
             .btn-zoom {
-                width: 32px;
-                height: 32px;
+                width: 44px;
+                height: 44px;
                 font-size: 14px;
             }
 
@@ -309,14 +319,10 @@
             }
 
             .btn-nav {
-                width: 34px;
-                height: 34px;
                 font-size: 15px;
             }
 
             .btn-zoom {
-                width: 30px;
-                height: 30px;
                 font-size: 13px;
             }
 
@@ -347,41 +353,29 @@
             transform: scale(1.1);
         }
 
-        @supports (padding: max(0px)) {
-            #pdfCanvas {
-                max-height: calc(100% - max(0px));
-            }
-        }
-
-        /* Protección contra capturas de pantalla */
-        @media print {
-            body {
-                display: none !important;
-            }
-        }
     </style>
 </head>
-<body data-protected="pdf">
+<body>
     <div class="pdf-container">
         <div class="toolbar">
             <div class="toolbar-left">
                 <a href="index.html" class="btn btn-home">🏠 Inicio</a>
             </div>
             <div class="toolbar-center">
-                <button id="prevBtn" class="btn-nav" title="Página anterior">‹</button>
-                <div class="page-info">
+                <button id="prevBtn" class="btn-nav" title="Página anterior" aria-label="Página anterior">‹</button>
+                <div class="page-info" aria-live="polite" aria-atomic="true">
                     <div id="pageNumber">1</div>
                     <div class="page-range" id="pageRange">de 1</div>
                 </div>
-                <button id="nextBtn" class="btn-nav" title="Página siguiente">›</button>
+                <button id="nextBtn" class="btn-nav" title="Página siguiente" aria-label="Página siguiente">›</button>
             </div>
             <div class="toolbar-right">
-                <button id="zoomOut" class="btn-zoom" title="Alejar">−</button>
-                <button id="zoomReset" class="btn-zoom" title="Restablecer">⊙</button>
-                <button id="zoomIn" class="btn-zoom" title="Acercar">+</button>
+                <button id="zoomOut" class="btn-zoom" title="Alejar" aria-label="Alejar">−</button>
+                <button id="zoomReset" class="btn-zoom" title="Restablecer" aria-label="Restablecer">⊙</button>
+                <button id="zoomIn" class="btn-zoom" title="Acercar" aria-label="Acercar">+</button>
             </div>
         </div>
-        <div class="viewer" id="viewer">
+        <div class="viewer" id="viewer" role="region" aria-label="Página del instructivo" tabindex="0">
             <div class="loading-spinner">
                 <div class="spinner"></div>
                 <div class="loading-text">Cargando instrucciones…</div>
@@ -390,245 +384,23 @@
         </div>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script>
-        // ============ PROTECCIÓN CONTRA ROBO DE CONTENIDO ============
+        const PDFJS_BASE = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438';
 
-        // Desactivar click derecho
-        document.addEventListener('contextmenu', (e) => e.preventDefault());
-        
-        // Desactivar F12 y herramientas de desarrollador
-        document.addEventListener('keydown', (e) => {
-          // F12
-          if (e.key === 'F12') {
-            e.preventDefault();
-          }
-          // Ctrl+Shift+I (DevTools)
-          if (e.ctrlKey && e.shiftKey && e.key === 'I') {
-            e.preventDefault();
-          }
-          // Ctrl+Shift+J (Consola)
-          if (e.ctrlKey && e.shiftKey && e.key === 'J') {
-            e.preventDefault();
-          }
-          // Ctrl+Shift+C (Inspect)
-          if (e.ctrlKey && e.shiftKey && e.key === 'C') {
-            e.preventDefault();
-          }
-          // Ctrl+Shift+K (Firefox consola)
-          if (e.ctrlKey && e.shiftKey && e.key === 'K') {
-            e.preventDefault();
-          }
-          // Print Screen
-          if (e.key === 'PrintScreen') {
-            e.preventDefault();
-            return false;
-          }
-          // Shift+Print Screen
-          if (e.shiftKey && e.key === 'PrintScreen') {
-            e.preventDefault();
-            return false;
-          }
-          // Ctrl+S (Guardar página)
-          if (e.ctrlKey && e.key === 's') {
-            e.preventDefault();
-            return false;
-          }
-          // Ctrl+Shift+S (Guardar como)
-          if (e.ctrlKey && e.shiftKey && e.key === 'S') {
-            e.preventDefault();
-            return false;
-          }
-          // Ctrl+C (Copiar)
-          if (e.ctrlKey && e.key === 'c') {
-            e.preventDefault();
-            return false;
-          }
-          // Ctrl+X (Cortar)
-          if (e.ctrlKey && e.key === 'x') {
-            e.preventDefault();
-            return false;
-          }
-          // Ctrl+A (Seleccionar todo)
-          if (e.ctrlKey && e.key === 'a') {
-            e.preventDefault();
-            return false;
-          }
-          // Ctrl+U (Ver código fuente)
-          if (e.ctrlKey && e.key === 'u') {
-            e.preventDefault();
-            return false;
-          }
-          // Ctrl+F (Buscar)
-          if (e.ctrlKey && e.key === 'f') {
-            e.preventDefault();
-            return false;
-          }
-          // Ctrl+0 (Resetear zoom)
-          if (e.ctrlKey && e.key === '0') {
-            e.preventDefault();
-            return false;
-          }
-          // Ctrl+- (Zoom out)
-          if (e.ctrlKey && (e.key === '-' || e.key === '_')) {
-            e.preventDefault();
-            return false;
-          }
-          // Ctrl++ (Zoom in)
-          if (e.ctrlKey && (e.key === '+' || e.key === '=')) {
-            e.preventDefault();
-            return false;
-          }
-        });
-        
-        // Bloquear captura en navegadores que lo soportan
-        document.addEventListener('beforeprint', (e) => e.preventDefault());
-        window.addEventListener('beforeprint', (e) => e.preventDefault());
-        
-        // Deshabilitar selección de texto
-        document.body.style.userSelect = 'none';
-        document.body.style.webkitUserSelect = 'none';
-        
-        // Bloquear drag & drop
-        document.addEventListener('dragstart', (e) => {
-          e.preventDefault();
-          return false;
-        });
-        document.addEventListener('drag', (e) => {
-          e.preventDefault();
-          return false;
-        });
-        document.addEventListener('drop', (e) => {
-          e.preventDefault();
-          return false;
-        });
-        
-        // Bloquear copia desde el portapapeles
-        document.addEventListener('copy', (e) => {
-          e.preventDefault();
-          return false;
-        });
-        
-        // Bloquear cortar desde portapapeles
-        document.addEventListener('cut', (e) => {
-          e.preventDefault();
-          return false;
-        });
-        
-        // Detección de DevTools abiertos (inspección de ventanas anormales)
-        const devtools = { open: false, orientation: null };
-        const threshold = 160;
-        
-        setInterval(() => {
-          if (window.outerWidth - window.innerWidth > threshold ||
-              window.outerHeight - window.innerHeight > threshold) {
-            if (!devtools.open) {
-              devtools.open = true;
-              // Silenciosamente detectado
-            }
-          } else {
-            devtools.open = false;
-          }
-        }, 500);
-        
-        // Bloquear inicio de sesión en consola
-        Object.defineProperty(console, 'log', {
-          value: function() {}
-        });
-        Object.defineProperty(console, 'debug', {
-          value: function() {}
-        });
-        
-        // Deshabilitar guardar imágenes del canvas del PDF
-        document.addEventListener('contextmenu', (e) => {
-          if (e.target.tagName === 'CANVAS' || e.target.id === 'pdfCanvas') {
-            e.preventDefault();
-            return false;
-          }
-        });
-        
-        // Monitoreo anti-bot
-        let suspiciousActions = 0;
-        const maxSuspiciousActions = 10;
-        
-        const trackEvent = (type) => {
-          suspiciousActions++;
-          if (suspiciousActions > maxSuspiciousActions) {
-            // Acceso sospechoso detectado
-          }
-        };
-        
-        document.addEventListener('copy', () => trackEvent('copy'));
-        document.addEventListener('cut', () => trackEvent('cut'));
-        
-        // Resetear contador cada minuto
-        setInterval(() => {
-          suspiciousActions = Math.max(0, suspiciousActions - 2);
-        }, 60000);
-        
-        // Bloquear zoom con rueda del ratón
-        document.addEventListener('wheel', (e) => {
-          if (e.ctrlKey) {
-            e.preventDefault();
-            return false;
-          }
-        }, { passive: false });
-        
-        // Bloquear zoom táctil (pinch zoom en mobile)
-        let lastDistance = 0;
-        document.addEventListener('touchmove', (e) => {
-          if (e.touches.length > 1) {
-            e.preventDefault();
-            return false;
-          }
-        }, { passive: false });
-        
-        // Protección contra headless browsers y selenium/puppeteer
-        const isHeadless = () => {
-          return /headless/i.test(navigator.userAgent) ||
-                 navigator.webdriver ||
-                 window.document.documentElement.getAttribute('webdriver') ||
-                 !navigator.plugins?.length ||
-                 !navigator.languages?.length;
-        };
-        
-        if (isHeadless()) {
-          console.warn('Entorno automatizado detectado. Continuando sin redireccionar.');
-        }
-        
-        // Monitoreo de cambios en el DOM (anti-injection)
-        const observer = new MutationObserver((mutations) => {
-          mutations.forEach((mutation) => {
-            if (mutation.type === 'childList') {
-              mutation.addedNodes.forEach((node) => {
-                if (node.tagName === 'SCRIPT' && !node.src?.includes('cdnjs')) {
-                  node.remove();
-                }
-              });
-            }
-          });
-        });
-        
-        observer.observe(document.body, {
-          childList: true,
-          subtree: true
-        });
-        
-        // ============ FIN DE PROTECCIONES ============
-        
-        // Setup PDF.js worker
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-        const PDF_PATH = 'assets/doc/instructivo miso.pdf';
+        const PDF_PATH = 'assets/doc/instructivo%20miso.pdf';
         const MIN_ZOOM = 0.8;
         const MAX_ZOOM = 3;
         const ZOOM_STEP = 0.2;
-        const RENDER_SCALE = window.devicePixelRatio || 1;
 
         // DOM Elements
         const viewer = document.getElementById('viewer');
         const canvas = document.createElement('canvas');
         canvas.id = 'pdfCanvas';
+        canvas.addEventListener('contextmenu', event => event.preventDefault());
+        const pageFrame = document.createElement('div');
+        pageFrame.className = 'pdf-page';
+        pageFrame.appendChild(canvas);
         
         const prevBtn = document.getElementById('prevBtn');
         const nextBtn = document.getElementById('nextBtn');
@@ -644,75 +416,91 @@
         let totalPages = 0;
         let currentZoom = 1;
         let isRendering = false;
+        let renderPending = false;
 
         async function initPdf() {
             try {
-                pdfDoc = await pdfjsLib.getDocument(PDF_PATH).promise;
+                const pdfjs = await import(PDFJS_BASE + '/legacy/build/pdf.mjs');
+                pdfjs.GlobalWorkerOptions.workerSrc = PDFJS_BASE + '/legacy/build/pdf.worker.mjs';
+                pdfDoc = await pdfjs.getDocument({
+                    url: PDF_PATH,
+                    wasmUrl: PDFJS_BASE + '/wasm/'
+                }).promise;
                 totalPages = pdfDoc.numPages;
                 pageRange.textContent = `de ${totalPages}`;
                 
                 // Clear loading state
                 viewer.innerHTML = '';
-                viewer.appendChild(canvas);
+                viewer.appendChild(pageFrame);
                 
                 // Render first page
-                await renderPage(1);
+                await renderPage();
+                updateNavButtons();
                 setupControls();
             } catch (error) {
-                showError('Error cargando el PDF: ' + error.message);
+                showError('No se pudo cargar el instructivo. Recarga la página para reintentar.');
                 console.error(error);
             }
         }
 
-        async function renderPage(num) {
-            if (isRendering || !pdfDoc) return;
+        async function renderPage() {
+            if (isRendering) {
+                renderPending = true;
+                return;
+            }
+
             isRendering = true;
-
             try {
-                if (num < 1 || num > totalPages) return;
-                
-                currentPage = num;
-                pageNumber.textContent = currentPage;
-                
-                const page = await pdfDoc.getPage(num);
-                const viewport = page.getViewport({ scale: RENDER_SCALE * currentZoom });
-                
-                canvas.width = viewport.width;
-                canvas.height = viewport.height;
-                
-                const context = canvas.getContext('2d');
-                context.imageSmoothingEnabled = true;
-                context.imageSmoothingQuality = 'high';
-                
-                await page.render({
-                    canvasContext: context,
-                    viewport: viewport
-                }).promise;
+                do {
+                    renderPending = false;
+                    const page = await pdfDoc.getPage(currentPage);
+                    if (renderPending) continue;
 
-                updateNavButtons();
+                    if (!canvas.isConnected) viewer.replaceChildren(pageFrame);
+                    const natural = page.getViewport({ scale: 1 });
+                    const style = getComputedStyle(viewer);
+                    const availableWidth = viewer.offsetWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+                    const availableHeight = viewer.offsetHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - parseFloat(getComputedStyle(pageFrame).paddingTop);
+                    const fit = Math.min(availableWidth / natural.width, availableHeight / natural.height);
+                    const viewport = page.getViewport({ scale: fit * currentZoom });
+                    const pixels = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(8000000 / (viewport.width * viewport.height)));
+
+                    canvas.style.width = `${viewport.width}px`;
+                    canvas.style.height = `${viewport.height}px`;
+                    canvas.width = Math.ceil(viewport.width * pixels);
+                    canvas.height = Math.ceil(viewport.height * pixels);
+
+                    await page.render({
+                        canvas,
+                        viewport,
+                        transform: [pixels, 0, 0, pixels, 0, 0]
+                    }).promise;
+                } while (renderPending);
             } catch (error) {
-                console.error('Error rendering page:', error);
+                showError('No se pudo mostrar la página. Usa los controles para reintentar.');
+                console.error(error);
             } finally {
                 isRendering = false;
             }
         }
 
-        function setupControls() {
-            // Navigation
-            prevBtn.addEventListener('click', () => {
-                if (currentPage > 1) {
-                    renderPage(currentPage - 1);
-                }
-            });
+        function goToPage(number) {
+            if (number < 1 || number > totalPages) return;
+            currentPage = number;
+            pageNumber.textContent = number;
+            updateNavButtons();
+            viewer.scrollTo(0, 0);
+            renderPage();
+        }
 
-            nextBtn.addEventListener('click', () => {
-                if (currentPage < totalPages) {
-                    renderPage(currentPage + 1);
-                }
-            });
+        function setupControls() {
+            prevBtn.addEventListener('click', () => goToPage(currentPage - 1));
+            nextBtn.addEventListener('click', () => goToPage(currentPage + 1));
+            window.addEventListener('resize', renderPage);
 
             // Keyboard navigation
             document.addEventListener('keydown', (e) => {
+                if (e.target === viewer) return;
                 if (e.key === 'ArrowLeft') prevBtn.click();
                 if (e.key === 'ArrowRight') nextBtn.click();
             });
@@ -720,28 +508,19 @@
             // Zoom controls
             zoomOut.addEventListener('click', () => {
                 currentZoom = Math.max(MIN_ZOOM, currentZoom - ZOOM_STEP);
-                renderPage(currentPage);
+                renderPage();
             });
 
             zoomReset.addEventListener('click', () => {
                 currentZoom = 1;
-                renderPage(currentPage);
+                renderPage();
             });
 
             zoomIn.addEventListener('click', () => {
                 currentZoom = Math.min(MAX_ZOOM, currentZoom + ZOOM_STEP);
-                renderPage(currentPage);
+                renderPage();
             });
 
-            // Touch/wheel zoom on canvas
-            canvas.addEventListener('wheel', (e) => {
-                e.preventDefault();
-                if (e.deltaY > 0) {
-                    zoomOut.click();
-                } else {
-                    zoomIn.click();
-                }
-            }, { passive: false });
         }
 
         function updateNavButtons() {
@@ -750,7 +529,10 @@
         }
 
         function showError(message) {
-            viewer.innerHTML = `<div class="error-message">${message}</div>`;
+            const errorMessage = document.createElement('div');
+            errorMessage.className = 'error-message';
+            errorMessage.textContent = message;
+            viewer.replaceChildren(errorMessage);
         }
 
         // Initialize when ready

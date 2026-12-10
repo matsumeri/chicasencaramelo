@@ -9,7 +9,7 @@ Para ver localmente, coloca la carpeta en tu servidor (ej. XAMPP htdocs) y abre 
 
 Colores usados: `#CBD83B`, `#A88AED`, `#FFFEEC`.
 
-El botón «Ver producto» de la portada abre un modal con el video `assets/vid/video caja blister 2028.mp4` e intenta reproducirlo automáticamente con sonido. Si el navegador bloquea la reproducción, se pueden usar los controles. El video se pausa al cerrar el modal.
+El botón «Ver producto» abre un reproductor con dos opciones. «Caja y blíster» se selecciona al abrir y «Blíster abierto» carga el segundo video. Si el navegador bloquea la reproducción automática, se pueden usar los controles. El video se pausa al cerrar el diálogo.
 
 ## Comprobantes de envío
 

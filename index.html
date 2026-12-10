@@ -54,8 +54,11 @@
   </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-protected="content">
-  <header class="hero">
+<body>
+  <a href="#inicio" class="site-brand" aria-label="Chicas en caramelo, volver al inicio">
+    <img src="assets/img/shared.png" alt="" width="76" height="76">
+  </a>
+  <header id="inicio" class="hero">
     <video class="hero-video" autoplay muted loop playsinline>
       <source src="assets/banner.mp4" type="video/mp4">
       Tu navegador no soporta video.
@@ -76,7 +79,7 @@
   <main class="container">
     <section id="calculator" class="card">
       <h2>Calculadora de embarazo</h2>
-      <p>Ingresa la fecha de tu última regla (FUR) para calcular semanas, días y fecha probable de parto.</p>
+      <p>Ingresa la fecha de tu última regla (FUR) para calcular cuántas semanas y días han transcurrido.</p>
       <form id="lmpForm">
         <label for="lmp">Fecha de última regla</label>
         <input type="date" id="lmp" name="lmp" required>
@@ -92,17 +95,42 @@
         <button class="carousel-btn" type="button" data-direction="prev" aria-label="Ver testimonios anteriores">‹</button>
         <div class="testimonials-viewport">
           <div class="testimonials-track">
-            <img src="assets/img/testimonios/20261109_223727_0000.png" alt="Testimonio reciente 1" class="modal-img">
-            <img src="assets/img/testimonios/20261109_223108_0000.png" alt="Testimonio reciente 2" class="modal-img">
-            <img src="assets/img/testimonios/20261109_222603_0000.png" alt="Testimonio reciente 3" class="modal-img">
-            <img src="assets/img/testimonios/testimonio1.jpg" alt="Nuevo testimonio 1" class="modal-img">
-            <img src="assets/img/testimonios/testimonio2.jpg" alt="Nuevo testimonio 2" class="modal-img">
-            <img src="assets/img/testimonios/historia1.jpg" alt="Testimonio 1" class="modal-img">
-            <img src="assets/img/testimonios/historia2.png" alt="Testimonio 2" class="modal-img">
-            <img src="assets/img/testimonios/historia3.png" alt="Testimonio 3" class="modal-img">
-            <img src="assets/img/testimonios/historia4.png" alt="Testimonio 4" class="modal-img">
-            <img src="assets/img/testimonios/historia5.png" alt="Testimonio 5" class="modal-img">
-            <img src="assets/img/testimonios/historia6.png" alt="Testimonio 6" class="modal-img">
+            <button class="testimonial-card" type="button" aria-label="Ampliar testimonio del 28 de noviembre de 2026">
+              <img src="assets/img/testimonios/IMG-20261128-WA0001.jpg" alt="Testimonio de agradecimiento por la atención y el apoyo" loading="lazy" decoding="async">
+            </button>
+            <button class="testimonial-card" type="button" aria-label="Ampliar Testimonio reciente 1">
+              <img src="assets/img/testimonios/20261109_223727_0000.png" alt="Testimonio reciente 1" loading="lazy" decoding="async">
+            </button>
+            <button class="testimonial-card" type="button" aria-label="Ampliar Testimonio reciente 2">
+              <img src="assets/img/testimonios/20261109_223108_0000.png" alt="Testimonio reciente 2" loading="lazy" decoding="async">
+            </button>
+            <button class="testimonial-card" type="button" aria-label="Ampliar Testimonio reciente 3">
+              <img src="assets/img/testimonios/20261109_222603_0000.png" alt="Testimonio reciente 3" loading="lazy" decoding="async">
+            </button>
+            <button class="testimonial-card" type="button" aria-label="Ampliar Nuevo testimonio 1">
+              <img src="assets/img/testimonios/testimonio1.jpg" alt="Nuevo testimonio 1" loading="lazy" decoding="async">
+            </button>
+            <button class="testimonial-card" type="button" aria-label="Ampliar Nuevo testimonio 2">
+              <img src="assets/img/testimonios/testimonio2.jpg" alt="Nuevo testimonio 2" loading="lazy" decoding="async">
+            </button>
+            <button class="testimonial-card" type="button" aria-label="Ampliar Testimonio 1">
+              <img src="assets/img/testimonios/historia1.jpg" alt="Testimonio 1" loading="lazy" decoding="async">
+            </button>
+            <button class="testimonial-card" type="button" aria-label="Ampliar Testimonio 2">
+              <img src="assets/img/testimonios/historia2.png" alt="Testimonio 2" loading="lazy" decoding="async">
+            </button>
+            <button class="testimonial-card" type="button" aria-label="Ampliar Testimonio 3">
+              <img src="assets/img/testimonios/historia3.png" alt="Testimonio 3" loading="lazy" decoding="async">
+            </button>
+            <button class="testimonial-card" type="button" aria-label="Ampliar Testimonio 4">
+              <img src="assets/img/testimonios/historia4.png" alt="Testimonio 4" loading="lazy" decoding="async">
+            </button>
+            <button class="testimonial-card" type="button" aria-label="Ampliar Testimonio 5">
+              <img src="assets/img/testimonios/historia5.png" alt="Testimonio 5" loading="lazy" decoding="async">
+            </button>
+            <button class="testimonial-card" type="button" aria-label="Ampliar Testimonio 6">
+              <img src="assets/img/testimonios/historia6.png" alt="Testimonio 6" loading="lazy" decoding="async">
+            </button>
           </div>
         </div>
         <button class="carousel-btn" type="button" data-direction="next" aria-label="Ver más testimonios">›</button>
@@ -113,6 +141,14 @@
       <h2>Comprobantes de envío</h2>
       <p>Respaldos de nuestros envíos a distintas localidades. Pasa el cursor o toca un comprobante para verlo en detalle.</p>
       <div class="vouchers-grid">
+        <button class="voucher-card" type="button" aria-label="Ampliar comprobante de envío a Puerto Montt">
+          <img src="assets/img/Voucher/20261209_153106_0000.png" alt="Comprobante de envío a Puerto Montt" loading="lazy" width="899" height="1599">
+          <span class="voucher-label"><strong>Puerto Montt</strong><span>Ver comprobante</span></span>
+        </button>
+        <button class="voucher-card" type="button" aria-label="Ampliar comprobante de envío a Concepción">
+          <img src="assets/img/Voucher/Texto%20del%20p%C3%A1rrafo_20261204_195110_0000.png" alt="Comprobante de envío a Concepción" loading="lazy" width="900" height="1600">
+          <span class="voucher-label"><strong>Concepción</strong><span>Ver comprobante</span></span>
+        </button>
         <button class="voucher-card" type="button" aria-label="Ampliar comprobante de envío a Antofagasta">
           <img src="assets/img/Voucher/ANTOFAGASTA%209%20NOVIEMBRE.png" alt="Comprobante de envío a Antofagasta" loading="lazy" width="720" height="1280">
           <span class="voucher-label"><strong>Antofagasta</strong><span>Ver comprobante</span></span>
@@ -154,8 +190,8 @@
   </a>
 
   <audio id="bgMusic" loop preload="none" aria-hidden="true" data-src="assets/dream.mp3"></audio>
-  <button id="musicToggle" class="music-toggle" type="button" aria-pressed="false" aria-label="Activar musica de fondo">
-    Activar musica
+  <button id="musicToggle" class="music-toggle" type="button" aria-pressed="true" aria-label="Música de fondo">
+    <span aria-hidden="true">&#128266;</span>
   </button>
 
   <footer class="site-footer">
@@ -165,7 +201,9 @@
   <!-- Modal -->
   <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-caption" aria-hidden="true">
     <button class="close" type="button" aria-label="Cerrar imagen">&times;</button>
-    <img class="modal-content" id="modal-img" alt="">
+    <div class="modal-image-frame media-watermark">
+      <img class="modal-content" id="modal-img" alt="">
+    </div>
     <p id="modal-caption" class="modal-caption"></p>
   </div>
 
@@ -174,10 +212,15 @@
       <h2 id="product-video-title">CYTOTEC - Laboratorio Pfizer</h2>
       <button id="close-product-video" type="button" aria-label="Cerrar video">&times;</button>
     </div>
-    <video id="product-video" controls playsinline preload="none">
-      <source src="assets/vid/video%20caja%20blister%202028.mp4" type="video/mp4">
-      Tu navegador no soporta la reproducción de video.
-    </video>
+    <fieldset class="product-video-options" aria-label="Video del producto">
+      <label><input type="radio" name="product-video-choice" value="assets/vid/video%20caja%20blister%202028.mp4" checked> Caja y blíster</label>
+      <label><input type="radio" name="product-video-choice" value="assets/vid/video-blister-abierto.mp4"> Blíster abierto</label>
+    </fieldset>
+    <div class="product-video-frame media-watermark">
+      <video id="product-video" controls controlslist="nodownload" playsinline preload="none">
+        Tu navegador no soporta la reproducción de video.
+      </video>
+    </div>
     <p id="product-video-error" role="alert" hidden>No se pudo cargar el video. Inténtalo nuevamente más tarde.</p>
     <p id="product-video-playback-error" role="alert" hidden>No se pudo iniciar el video automáticamente. Usa los controles para reproducirlo.</p>
   </dialog>

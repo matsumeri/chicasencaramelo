@@ -1,336 +1,59 @@
-// ============ PROTECCIÓN CONTRA ROBO DE CONTENIDO ============
-
-// Desactivar click derecho
-document.addEventListener('contextmenu', (e) => e.preventDefault());
-
-// Desactivar F12 y herramientas de desarrollador
-document.addEventListener('keydown', (e) => {
-  // F12
-  if (e.key === 'F12') {
-    e.preventDefault();
-  }
-  // Ctrl+Shift+I (DevTools)
-  if (e.ctrlKey && e.shiftKey && e.key === 'I') {
-    e.preventDefault();
-  }
-  // Ctrl+Shift+J (Consola)
-  if (e.ctrlKey && e.shiftKey && e.key === 'J') {
-    e.preventDefault();
-  }
-  // Ctrl+Shift+C (Inspect)
-  if (e.ctrlKey && e.shiftKey && e.key === 'C') {
-    e.preventDefault();
-  }
-  // Ctrl+Shift+K (Firefox consola)
-  if (e.ctrlKey && e.shiftKey && e.key === 'K') {
-    e.preventDefault();
-  }
-  // Print Screen
-  if (e.key === 'PrintScreen') {
-    e.preventDefault();
-    return false;
-  }
-  // Shift+Print Screen
-  if (e.shiftKey && e.key === 'PrintScreen') {
-    e.preventDefault();
-    return false;
-  }
-  // Ctrl+S (Guardar página)
-  if (e.ctrlKey && e.key === 's') {
-    e.preventDefault();
-    return false;
-  }
-  // Ctrl+Shift+S (Guardar como)
-  if (e.ctrlKey && e.shiftKey && e.key === 'S') {
-    e.preventDefault();
-    return false;
-  }
-  // Ctrl+C (Copiar)
-  if (e.ctrlKey && e.key === 'c') {
-    e.preventDefault();
-    return false;
-  }
-  // Ctrl+X (Cortar)
-  if (e.ctrlKey && e.key === 'x') {
-    e.preventDefault();
-    return false;
-  }
-  // Ctrl+A (Seleccionar todo)
-  if (e.ctrlKey && e.key === 'a') {
-    e.preventDefault();
-    return false;
-  }
-  // Ctrl+U (Ver código fuente)
-  if (e.ctrlKey && e.key === 'u') {
-    e.preventDefault();
-    return false;
-  }
-  // Ctrl+F (Buscar)
-  if (e.ctrlKey && e.key === 'f') {
-    e.preventDefault();
-    return false;
-  }
-  // Ctrl+0 (Resetear zoom)
-  if (e.ctrlKey && e.key === '0') {
-    e.preventDefault();
-    return false;
-  }
-  // Ctrl+- (Zoom out)
-  if (e.ctrlKey && (e.key === '-' || e.key === '_')) {
-    e.preventDefault();
-    return false;
-  }
-  // Ctrl++ (Zoom in)
-  if (e.ctrlKey && (e.key === '+' || e.key === '=')) {
-    e.preventDefault();
-    return false;
-  }
-});
-
-// Bloquear captura en navegadores que lo soportan
-document.addEventListener('beforeprint', (e) => e.preventDefault());
-window.addEventListener('beforeprint', (e) => e.preventDefault());
-
-// Desactivar selección de texto
-document.body.style.userSelect = 'none';
-document.body.style.webkitUserSelect = 'none';
-
-// Bloquear drag & drop
-document.addEventListener('dragstart', (e) => {
-  e.preventDefault();
-  return false;
-});
-document.addEventListener('drag', (e) => {
-  e.preventDefault();
-  return false;
-});
-document.addEventListener('drop', (e) => {
-  e.preventDefault();
-  return false;
-});
-
-// Bloquear copia desde el portapapeles
-document.addEventListener('copy', (e) => {
-  e.preventDefault();
-  return false;
-});
-
-// Bloquear cortar desde portapapeles
-document.addEventListener('cut', (e) => {
-  e.preventDefault();
-  return false;
-});
-
-// Detección de DevTools abiertos (inspección de ventanas anormales)
-const devtools = { open: false, orientation: null };
-const threshold = 160;
-
-setInterval(() => {
-  if (window.outerWidth - window.innerWidth > threshold ||
-      window.outerHeight - window.innerHeight > threshold) {
-    if (!devtools.open) {
-      devtools.open = true;
-      console.clear();
-      console.warn('🔒 Acceso detectado. Por favor, no intentes acceder a las herramientas de desarrollo.');
-    }
-  } else {
-    devtools.open = false;
-  }
-}, 500);
-
-// Bloquear inicio de sesión en consola (común en herramientas de scraping)
-Object.defineProperty(console, 'log', {
-  value: function() {}
-});
-Object.defineProperty(console, 'warn', {
-  value: function(msg) {
-    if (msg?.includes?.('🔒')) {
-      console.error(msg);
-    }
-  }
-});
-Object.defineProperty(console, 'debug', {
-  value: function() {}
-});
-
-// Deshabilitar guardar imágenes
-document.addEventListener('contextmenu', (e) => {
-  if (e.target.tagName === 'IMG') {
-    e.preventDefault();
-    return false;
-  }
-});
-
-// Bloquear descarga de imágenes por Shift+Click
-document.addEventListener('click', (e) => {
-  if (e.shiftKey && e.target.tagName === 'IMG') {
-    e.preventDefault();
-    return false;
-  }
-}, { capture: true });
-
-// Monitoreo anti-bot: detectar acciones sospechosas
-let suspiciousActions = 0;
-const maxSuspiciousActions = 10;
-
-// Contador de intentos por minuto
-const trackEvent = (type) => {
-  suspiciousActions++;
-  if (suspiciousActions > maxSuspiciousActions) {
-    // Log en servidor (si lo tienes disponible)
-    console.error('Demasiados intentos. Acceso limitado por medidas de seguridad.');
-    // Aquí podrías hacer fetch a un endpoint del servidor
-  }
-};
-
-// Rastrear intentos de copia
-document.addEventListener('copy', () => trackEvent('copy'));
-document.addEventListener('cut', () => trackEvent('cut'));
-
-// Resetear contador cada minuto
-setInterval(() => {
-  suspiciousActions = Math.max(0, suspiciousActions - 2);
-}, 60000);
-
-// Bloquear zoom con rueda del ratón
-document.addEventListener('wheel', (e) => {
-  if (e.ctrlKey) {
-    e.preventDefault();
-    return false;
-  }
-}, { passive: false });
-
-// Bloquear zoom táctil (pinch zoom en mobile)
-let lastDistance = 0;
-document.addEventListener('touchmove', (e) => {
-  if (e.touches.length > 1) {
-    e.preventDefault();
-    return false;
-  }
-}, { passive: false });
-
-// Protección contra scraping: ofuscar atributos
-const hideScrapingMarkers = () => {
-  // Remover/ofuscar data attributes sospechosos
-  document.querySelectorAll('[data-testid], [data-qa]').forEach(el => {
-    el.removeAttribute('data-testid');
-    el.removeAttribute('data-qa');
-  });
-};
-
-setTimeout(hideScrapingMarkers, 100);
-
-// Verificar Si JavaScript está habilitado (fallback en HTML)
-document.documentElement.classList.add('js-enabled');
-
-// Protección contra headless browsers y selenium/puppeteer
-const isHeadless = () => {
-  return /headless/i.test(navigator.userAgent) ||
-         navigator.webdriver ||
-         window.document.documentElement.getAttribute('webdriver') ||
-         !navigator.plugins?.length ||
-         !navigator.languages?.length;
-};
-
-if (isHeadless()) {
-  console.warn('Entorno automatizado detectado. Continuando sin redireccionar.');
-}
-
-// Monitoreo de cambios en el DOM (anti-injection)
-const observer = new MutationObserver((mutations) => {
-  // Si se intenta inyectar scripts maliciosos, restaurar estado
-  mutations.forEach((mutation) => {
-    if (mutation.type === 'childList') {
-      mutation.addedNodes.forEach((node) => {
-        if (node.tagName === 'SCRIPT' && !node.src?.includes('cdn.jsdelivr.net')) {
-          node.remove();
-        }
-      });
-    }
-  });
-});
-
-observer.observe(document.body, {
-  childList: true,
-  subtree: true
-});
-
-// ============ FIN DE PROTECCIONES ============
-
 document.addEventListener('DOMContentLoaded', ()=>{
+  const protectedMedia = '.testimonial-card img, .voucher-card img, #modal-img, #product-video'
+  document.querySelectorAll(protectedMedia).forEach(media => {
+    media.addEventListener('contextmenu', event => event.preventDefault())
+    media.draggable = false
+  })
   const bgMusic = document.getElementById('bgMusic')
   const musicToggle = document.getElementById('musicToggle')
   const musicPrefKey = 'bgMusicEnabled'
 
   if (bgMusic && musicToggle) {
+    const musicIcon = musicToggle.querySelector('span')
+    let enabled = true
+    try {
+      enabled = localStorage.getItem(musicPrefKey) !== 'false'
+    } catch {}
+
     const updateMusicButton = () => {
-      const enabled = bgMusic.getAttribute('data-enabled') === 'true'
-      musicToggle.textContent = enabled ? 'Silenciar musica' : 'Activar musica'
-      musicToggle.classList.toggle('is-playing', enabled)
+      musicIcon.textContent = enabled ? '\u{1F50A}' : '\u{1F507}'
+      musicToggle.classList.toggle('is-enabled', enabled)
       musicToggle.setAttribute('aria-pressed', String(enabled))
-      musicToggle.setAttribute('aria-label', enabled ? 'Silenciar musica de fondo' : 'Activar musica de fondo')
     }
 
-    const ensureAudioLoaded = () => {
-      if (!bgMusic.src) {
-        const src = bgMusic.dataset.src
-        if (src) {
-          bgMusic.src = src
-          bgMusic.load()
-        }
-      }
-    }
-
-    const enableMusic = async () => {
-      ensureAudioLoaded()
-      bgMusic.muted = false
+    const playMusic = async () => {
+      if (!bgMusic.src) bgMusic.src = bgMusic.dataset.src
       bgMusic.volume = 0.35
-      bgMusic.setAttribute('data-enabled', 'true')
-      localStorage.setItem(musicPrefKey, 'true')
-      updateMusicButton()
       try {
         await bgMusic.play()
-      } catch (_) {
-        bgMusic.setAttribute('data-enabled', 'false')
-        localStorage.setItem(musicPrefKey, 'false')
-        updateMusicButton()
+      } catch {
+        // A browser may require a user gesture before allowing sound.
       }
     }
 
-    const disableMusic = () => {
-      bgMusic.pause()
-      bgMusic.currentTime = 0
-      bgMusic.setAttribute('data-enabled', 'false')
-      localStorage.setItem(musicPrefKey, 'false')
+    musicToggle.addEventListener('click', () => {
+      enabled = !enabled
+      try {
+        localStorage.setItem(musicPrefKey, String(enabled))
+      } catch {}
       updateMusicButton()
-    }
-
-    musicToggle.addEventListener('click', async () => {
-      const isEnabled = bgMusic.getAttribute('data-enabled') === 'true'
-      if (isEnabled) {
-        disableMusic()
-      } else {
-        await enableMusic()
-      }
+      if (enabled) playMusic()
+      else bgMusic.pause()
     })
 
-    if (localStorage.getItem(musicPrefKey) === 'true') {
-      const unlockAndPlay = async () => {
-        await enableMusic()
-        document.removeEventListener('click', unlockAndPlay)
-        document.removeEventListener('touchstart', unlockAndPlay)
-        document.removeEventListener('keydown', unlockAndPlay)
-      }
-
-      document.addEventListener('click', unlockAndPlay, { once: true })
-      document.addEventListener('touchstart', unlockAndPlay, { once: true })
-      document.addEventListener('keydown', unlockAndPlay, { once: true })
-      bgMusic.setAttribute('data-enabled', 'true')
-    } else {
-      bgMusic.setAttribute('data-enabled', 'false')
+    const startOnInteraction = event => {
+      if (musicToggle.contains(event.target)) return
+      document.removeEventListener('click', startOnInteraction, true)
+      document.removeEventListener('keydown', startOnInteraction, true)
+      if (enabled && bgMusic.paused) playMusic()
     }
 
     updateMusicButton()
+    if (enabled) {
+      document.addEventListener('click', startOnInteraction, true)
+      document.addEventListener('keydown', startOnInteraction, true)
+      playMusic()
+    }
   }
 
   const form = document.getElementById('lmpForm')
@@ -339,24 +62,20 @@ document.addEventListener('DOMContentLoaded', ()=>{
 
   form.addEventListener('submit', e=>{
     e.preventDefault()
-    const lmpValue = lmpInput.value
-    if(!lmpValue){ result.textContent = 'Por favor ingresa una fecha válida.'; return }
+    const lmpDay = lmpInput.valueAsNumber
+    if(!Number.isFinite(lmpDay)){ result.textContent = 'Por favor ingresa una fecha válida.'; return }
 
-    const lmpDate = new Date(lmpValue + 'T00:00:00')
+    // Representar ambas fechas locales como días de calendario en UTC.
     const today = new Date()
-    if(lmpDate > today){ result.textContent = 'La fecha no puede ser en el futuro.'; return }
+    const todayDay = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+    if(lmpDay > todayDay){ result.textContent = 'La fecha no puede ser en el futuro.'; return }
 
-    const diffMs = today - lmpDate
-    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24))
+    const msPerDay = 24 * 60 * 60 * 1000
+    const diffDays = (todayDay - lmpDay) / msPerDay
     const weeks = Math.floor(diffDays / 7)
     const days = diffDays % 7
 
-    // Fecha probable de parto: LMP + 280 días
-    const due = new Date(lmpDate)
-    due.setDate(due.getDate() + 280)
-
-    const dueStr = due.toLocaleDateString()
-    result.innerHTML = `Hace <strong>${weeks}</strong> semanas y <strong>${days}</strong> días. Fecha probable de parto: <strong>${dueStr}</strong>.`
+    result.innerHTML = `Hace <strong>${weeks}</strong> semanas y <strong>${days}</strong> días.`
   })
 
   // Modal functionality
@@ -376,15 +95,31 @@ document.addEventListener('DOMContentLoaded', ()=>{
   const openProductVideo = document.getElementById('open-product-video')
   const closeProductVideo = document.getElementById('close-product-video')
 
-  openProductVideo.addEventListener('click', () => {
-    productDialog.showModal()
-    closeProductVideo.focus()
+  const videoOptions = productDialog.querySelectorAll('input[name=product-video-choice]')
+
+  const playProductVideo = option => {
     productVideoPlaybackError.hidden = true
+    if (productVideo.getAttribute('src') !== option.value) {
+      productVideo.pause()
+      productVideoError.hidden = true
+      productVideo.src = option.value
+    }
     productVideo.play().catch(error => {
-      if (productDialog.open && error.name !== 'AbortError') {
+      if (productDialog.open && option.checked && error.name === 'NotAllowedError') {
         productVideoPlaybackError.hidden = false
       }
     })
+  }
+
+  openProductVideo.addEventListener('click', () => {
+    productDialog.showModal()
+    closeProductVideo.focus()
+    videoOptions[0].checked = true
+    playProductVideo(videoOptions[0])
+  })
+
+  videoOptions.forEach(option => {
+    option.addEventListener('change', () => playProductVideo(option))
   })
 
   closeProductVideo.addEventListener('click', () => productDialog.close())
@@ -406,9 +141,6 @@ document.addEventListener('DOMContentLoaded', ()=>{
     openProductVideo.focus()
   })
   productVideo.addEventListener('error', () => {
-    productVideoError.hidden = false
-  })
-  productVideo.querySelector('source').addEventListener('error', () => {
     productVideoError.hidden = false
   })
   productVideo.addEventListener('loadeddata', () => {
@@ -436,10 +168,11 @@ document.addEventListener('DOMContentLoaded', ()=>{
   const scrollTestimonials = direction => {
     if (!testimonialsViewport || !testimonialsTrack) return
 
-    const firstItem = testimonialsTrack.querySelector('.modal-img')
-    const gap = 12
-    const step = firstItem ? firstItem.clientWidth + gap : testimonialsViewport.clientWidth * 0.8
-    const offset = direction === 'next' ? step * 2 : -step * 2
+    const firstItem = testimonialsTrack.querySelector('.testimonial-card')
+    const gap = parseFloat(getComputedStyle(testimonialsTrack).columnGap) || 0
+    const step = firstItem ? firstItem.getBoundingClientRect().width + gap : testimonialsViewport.clientWidth * 0.8
+    const cardsPerClick = window.matchMedia('(max-width: 640px)').matches ? 1 : 2
+    const offset = step * cardsPerClick * (direction === 'next' ? 1 : -1)
 
     testimonialsViewport.scrollBy({ left: offset, behavior: 'smooth' })
   }
@@ -463,13 +196,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
     if (modalTrigger) modalTrigger.focus()
   }
 
-  document.querySelectorAll('.modal-img').forEach(img => {
-    img.addEventListener('click', () => {
-      openImage(img, img)
-    })
-  })
-
-  document.querySelectorAll('.voucher-card').forEach(button => {
+  document.querySelectorAll('.testimonial-card, .voucher-card').forEach(button => {
     button.addEventListener('click', () => {
       openImage(button.querySelector('img'), button)
     })
